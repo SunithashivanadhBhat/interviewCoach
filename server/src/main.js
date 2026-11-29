@@ -33,7 +33,7 @@ async function readJson(request) {
   }
 }
 
-export async function handleRequest(request, response) {
+export async function handleRequest(request, response, route = request.url) {
   if (request.headers.origin === frontendOrigin) {
     response.setHeader('Access-Control-Allow-Origin', frontendOrigin);
     response.setHeader('Vary', 'Origin');
@@ -47,12 +47,12 @@ export async function handleRequest(request, response) {
     }
   }
 
-  if (request.method === 'GET' && request.url === '/api/health') {
+  if (request.method === 'GET' && route === '/api/health') {
     sendJson(response, 200, { status: 'ok' });
     return;
   }
 
-  if (request.method === 'POST' && request.url === '/api/chat') {
+  if (request.method === 'POST' && route === '/api/chat') {
     try {
       const data = await readJson(request);
       if (!data || typeof data !== 'object' || Array.isArray(data)) {
