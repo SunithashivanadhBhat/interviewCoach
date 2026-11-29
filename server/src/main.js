@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { chat } from './llm.js';
 
 const port = Number(process.env.PORT) || 3001;
@@ -32,7 +33,7 @@ async function readJson(request) {
   }
 }
 
-const server = createServer(async (request, response) => {
+export async function handleRequest(request, response) {
   if (request.headers.origin === frontendOrigin) {
     response.setHeader('Access-Control-Allow-Origin', frontendOrigin);
     response.setHeader('Vary', 'Origin');
@@ -74,8 +75,11 @@ const server = createServer(async (request, response) => {
   }
 
   sendJson(response, 404, { error: 'Not found' });
-});
+}
 
-server.listen(port, () => {
-  console.log(`Interview Coach backend listening on http://localhost:${port}`);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const server = createServer(handleRequest);
+  server.listen(port, () => {
+    console.log(`Interview Coach backend listening on http://localhost:${port}`);
+  });
+}
