@@ -5,7 +5,7 @@ const API_BASE_URL =
   process.env.NODE_ENV === "production"
     ? "" // same origin, forwarded by vercel.json
     : process.env.REACT_APP_API_URL || "http://localhost:3001";
-    
+
 export default function App() {
   const [messages, setMessages] = useState([]); // { role: "user" | "ai", text, sources? }
   const [input, setInput] = useState("");
@@ -13,6 +13,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [status, setStatus] = useState("checking"); // checking | online | offline
   const endRef = useRef(null);
+
 
   // GET /api/health once when the page loads
   const checkHealth = async () => {
@@ -79,7 +80,7 @@ export default function App() {
 
       <main className="chat">
         {messages.length === 0 && (
-          <p className="empty">Ask something to test your backend, for example: “What is RAG in one sentence?”</p>
+          <p className="empty">Hi there! How can I help you today?</p>
         )}
 
         {messages.map((m, i) => (
