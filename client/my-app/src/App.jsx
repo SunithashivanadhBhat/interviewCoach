@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL;
-
+const API_BASE_URL =
+  process.env.NODE_ENV === "production"
+    ? "" // same origin, forwarded by vercel.json
+    : process.env.REACT_APP_API_URL || "http://localhost:3001";
+    
 export default function App() {
   const [messages, setMessages] = useState([]); // { role: "user" | "ai", text, sources? }
   const [input, setInput] = useState("");
